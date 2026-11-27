@@ -2,108 +2,433 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Объявления Таджикистана</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f4f6f9;
-      color: #222;
-    }
-    header {
-      background: #087b50;
-      color: white;
-      padding: 22px 16px;
-      text-align: center;
-    }
-    header h1 { margin: 0 0 8px; }
-    .container {
-      max-width: 950px;
-      margin: 25px auto;
-      padding: 0 15px;
-    }
-    .search {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 22px;
-    }
-    input, select, button {
-      padding: 13px;
-      border: 1px solid #ddd;
-      border-radius: 8px;
-      font-size: 15px;
-    }
-    .search input { flex: 1; min-width: 180px; }
-    button {
-      background: #087b50;
-      color: white;
-      border: 0;
-      cursor: pointer;
-    }
-    .categories, .listing {
-      background: white;
-      border-radius: 12px;
-      padding: 18px;
-      margin-bottom: 18px;
-    }
-    .categories h2, .listing h2 { margin-top: 0; }
-    .category-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-      gap: 10px;
-    }
-    .category {
-      background: #eef7f2;
-      padding: 14px;
-      border-radius: 8px;
-      text-align: center;
-    }
-    .note { color: #666; font-size: 14px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b32">
+<title>AVRON — Маркетплейс Таджикистана</title>
+
+<style>
+:root {
+  --navy: #101b32;
+  --navy-light: #192844;
+  --gold: #d6ad58;
+  --gold-light: #f1d28b;
+  --white: #ffffff;
+  --text: #263247;
+  --muted: #788397;
+  --bg: #f4f6fa;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+
+header {
+  background: var(--navy);
+  color: white;
+  padding: 17px 5%;
+  border-bottom: 1px solid rgba(214,173,88,.25);
+}
+.nav {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+.logo {
+  color: var(--gold);
+  font-size: 29px;
+  font-weight: 900;
+  letter-spacing: 4px;
+}
+.logo small {
+  display: block;
+  color: #dce3ee;
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: normal;
+  margin-top: 3px;
+}
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.lang {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold-light);
+  padding: 9px 13px;
+  border-radius: 7px;
+}
+.post-btn {
+  background: var(--gold);
+  color: var(--navy);
+  border: 0;
+  border-radius: 7px;
+  padding: 11px 16px;
+  font-weight: bold;
+}
+.hero {
+  background: linear-gradient(135deg, #101b32, #203653);
+  color: white;
+  padding: 65px 20px 75px;
+  text-align: center;
+}
+.hero-inner {
+  max-width: 850px;
+  margin: auto;
+}
+.hero h1 {
+  font-size: clamp(30px, 5vw, 48px);
+  margin: 0 0 16px;
+  line-height: 1.15;
+}
+.hero h1 span { color: var(--gold-light); }
+.hero p {
+  color: #d1d9e6;
+  font-size: 17px;
+  line-height: 1.6;
+}
+.search-box {
+  display: flex;
+  gap: 9px;
+  background: white;
+  padding: 9px;
+  border-radius: 12px;
+  margin: 30px auto 0;
+  max-width: 800px;
+  box-shadow: 0 12px 35px rgba(0,0,0,.2);
+}
+.search-box input, .search-box select {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  outline: none;
+  padding: 12px;
+  color: var(--text);
+  background: white;
+}
+.search-box button {
+  background: var(--gold);
+  color: var(--navy);
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 22px;
+  font-weight: bold;
+}
+.container {
+  max-width: 1200px;
+  margin: 38px auto;
+  padding: 0 20px;
+}
+.section-title {
+  font-size: 25px;
+  color: var(--navy);
+  margin: 0 0 8px;
+}
+.section-subtitle {
+  color: var(--muted);
+  margin: 0 0 23px;
+  line-height: 1.5;
+}
+.categories {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+.category {
+  background: white;
+  border: 1px solid #e8ebf1;
+  border-radius: 12px;
+  padding: 22px 12px;
+  text-align: center;
+  transition: .2s;
+  cursor: pointer;
+}
+.category:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold);
+  box-shadow: 0 8px 20px rgba(16,27,50,.08);
+}
+.category .emoji {
+  font-size: 31px;
+  margin-bottom: 12px;
+}
+.category strong {
+  display: block;
+  color: var(--navy);
+  font-size: 15px;
+}
+.category.active {
+  border: 2px solid var(--gold);
+  background: #fffaf0;
+}
+.info {
+  margin-top: 35px;
+  padding: 27px;
+  background: white;
+  border-radius: 13px;
+  border-left: 4px solid var(--gold);
+}
+.info h2 {
+  margin: 0 0 10px;
+  color: var(--navy);
+}
+.info p {
+  color: #68758a;
+  line-height: 1.7;
+  margin: 0;
+}
+.status {
+  margin-top: 18px;
+  color: var(--navy);
+  font-size: 14px;
+  min-height: 20px;
+}
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: 25px;
+}
+.feature {
+  background: var(--navy);
+  color: white;
+  padding: 22px;
+  border-radius: 11px;
+}
+.feature b {
+  display: block;
+  color: var(--gold-light);
+  margin-bottom: 8px;
+}
+.feature p {
+  color: #d1d9e6;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+}
+footer {
+  background: var(--navy);
+  color: #c5cede;
+  text-align: center;
+  padding: 28px 15px;
+  margin-top: 50px;
+  font-size: 14px;
+}
+footer strong {
+  color: var(--gold);
+  letter-spacing: 2px;
+}
+@media(max-width:700px) {
+  .categories { grid-template-columns: repeat(2, 1fr); }
+  .features { grid-template-columns: 1fr; }
+  .search-box { flex-direction: column; }
+  .search-box input, .search-box select { width: 100%; }
+  .search-box button { width: 100%; }
+  .hero { padding: 48px 16px 55px; }
+}
+</style>
 </head>
+
 <body>
-  <header>
-    <h1>Бозори Тоҷикистон</h1>
-    <p>Объявления со всего Таджикистана</p>
-  </header>
 
-  <main class="container">
-    <section class="search">
-      <input type="search" placeholder="Что вы ищете?">
-      <select>
-        <option>Весь Таджикистан</option>
-        <option>Бохтар</option>
+<header>
+  <div class="nav">
+    <div class="logo">
+      AVRON
+      <small>MARKETPLACE</small>
+    </div>
+    <div class="nav-right">
+      <button class="lang" onclick="changeLanguage()" id="langBtn">Тоҷикӣ</button>
+      <button class="post-btn" onclick="showPostMessage()" data-ru="＋ Подать объявление" data-tj="＋ Эълон додан">＋ Подать объявление</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <h1 data-ru="Покупай и продавай <span>легко</span>" data-tj="Хариду фурӯш <span>осон</span>">Покупай и продавай <span>легко</span></h1>
+    <p data-ru="AVRON — товары, услуги и магазины со всего Таджикистана в одном месте." data-tj="AVRON — мол, хизматрасонӣ ва мағозаҳо аз тамоми Тоҷикистон дар як ҷо.">AVRON — товары, услуги и магазины со всего Таджикистана в одном месте.</p>
+
+    <div class="search-box">
+      <input id="searchInput" type="search" placeholder="Что вы ищете?">
+      <select id="region">
+        <option value="" data-ru="Весь Таджикистан" data-tj="Тамоми Тоҷикистон">Весь Таджикистан</option>
         <option>Душанбе</option>
-        <option>Худжанд</option>
+        <option>Бохтар</option>
         <option>Куляб</option>
-        <option>Курган-Тюбе</option>
+        <option>Худжанд</option>
+        <option>Хорог</option>
+        <option>Рашт</option>
+        <option>Турсунзаде</option>
+        <option>Вахдат</option>
+        <option>Гиссар</option>
+        <option>Другие города и районы</option>
       </select>
-      <button type="button">Найти</button>
-    </section>
+      <button onclick="searchCategories()" data-ru="Найти" data-tj="Ҷустуҷӯ">Найти</button>
+    </div>
+    <div class="status" id="status"></div>
+  </div>
+</section>
 
-    <section class="categories">
-      <h2>Категории объявлений</h2>
-      <div class="category-list">
-        <div class="category">🚗 Автомобили</div>
-        <div class="category">🏠 Недвижимость</div>
-        <div class="category">📱 Телефоны</div>
-        <div class="category">💼 Работа</div>
-        <div class="category">🛋️ Мебель</div>
-        <div class="category">👕 Одежда</div>
-        <div class="category">🐄 Животные</div>
-        <div class="category">🔧 Услуги</div>
-      </div>
-    </section>
+<main class="container">
+  <h2 class="section-title" data-ru="Категории" data-tj="Категорияҳо">Категории</h2>
+  <p class="section-subtitle" data-ru="Выбирай нужную категорию и находи то, что ищешь." data-tj="Категорияи лозимаро интихоб карда, чизҳои даркориро ёб.">Выбирай нужную категорию и находи то, что ищешь.</p>
 
-    <section class="listing">
-      <h2>Добро пожаловать!</h2>
-      <p>Здесь жители Таджикистана смогут покупать и продавать товары, находить услуги и размещать объявления.</p>
-      <p class="note">Скоро здесь появятся объявления пользователей.</p>
-    </section>
-  </main>
+  <div class="categories" id="categories">
+    <div class="category" data-name="Автомобили Мошинҳо">
+      <div class="emoji">🚗</div>
+      <strong data-ru="Автомобили" data-tj="Мошинҳо">Автомобили</strong>
+    </div>
+    <div class="category" data-name="Недвижимость Амволи ғайриманқул">
+      <div class="emoji">🏠</div>
+      <strong data-ru="Недвижимость" data-tj="Амволи ғайриманқул">Недвижимость</strong>
+    </div>
+    <div class="category" data-name="Телефоны Телефонҳо">
+      <div class="emoji">📱</div>
+      <strong data-ru="Телефоны" data-tj="Телефонҳо">Телефоны</strong>
+    </div>
+    <div class="category" data-name="Электроника Электроника">
+      <div class="emoji">💻</div>
+      <strong data-ru="Электроника" data-tj="Электроника">Электроника</strong>
+    </div>
+    <div class="category" data-name="Одежда Либос">
+      <div class="emoji">👕</div>
+      <strong data-ru="Одежда" data-tj="Либос">Одежда</strong>
+    </div>
+    <div class="category" data-name="Мебель Мебел">
+      <div class="emoji">🛋️</div>
+      <strong data-ru="Мебель" data-tj="Мебел">Мебель</strong>
+    </div>
+    <div class="category" data-name="Животные Ҳайвонот">
+      <div class="emoji">🐄</div>
+      <strong data-ru="Животные" data-tj="Ҳайвонот">Животные</strong>
+    </div>
+    <div class="category" data-name="Работа Кор">
+      <div class="emoji">💼</div>
+      <strong data-ru="Работа" data-tj="Кор">Работа</strong>
+    </div>
+    <div class="category" data-name="Услуги Хизматрасонӣ">
+      <div class="emoji">🔧</div>
+      <strong data-ru="Услуги" data-tj="Хизматрасонӣ">Услуги</strong>
+    </div>
+    <div class="category" data-name="Детские товары Молҳои кӯдакона">
+      <div class="emoji">🧸</div>
+      <strong data-ru="Детские товары" data-tj="Молҳои кӯдакона">Детские товары</strong>
+    </div>
+    <div class="category" data-name="Спорт Варзиш">
+      <div class="emoji">⚽</div>
+      <strong data-ru="Спорт" data-tj="Варзиш">Спорт</strong>
+    </div>
+    <div class="category" data-name="Другие товары Дигар молҳо">
+      <div class="emoji">📦</div>
+      <strong data-ru="Другие товары" data-tj="Дигар молҳо">Другие товары</strong>
+    </div>
+  </div>
+
+  <div class="info">
+    <h2 data-ru="Добро пожаловать в AVRON!" data-tj="Ба AVRON хуш омадед!">Добро пожаловать в AVRON!</h2>
+    <p data-ru="Наша цель — объединить покупателей, частных продавцов, предпринимателей и магазины со всего Таджикистана. Здесь можно будет находить товары, предлагать услуги и открывать новые возможности для бизнеса." data-tj="Ҳадафи мо муттаҳид кардани харидорон, фурӯшандагони хусусӣ, соҳибкорон ва мағозаҳо аз тамоми Тоҷикистон аст. Дар ин ҷо шумо метавонед мол ёбед, хизматрасонӣ пешниҳод кунед ва имкониятҳои нави тиҷоратиро пайдо намоед.">Наша цель — объединить покупателей, частных продавцов, предпринимателей и магазины со всего Таджикистана. Здесь можно будет находить товары, предлагать услуги и открывать новые возможности для бизнеса.</p>
+  </div>
+
+  <div class="features">
+    <div class="feature">
+      <b data-ru="Для всех продавцов" data-tj="Барои ҳамаи фурӯшандагон">Для всех продавцов</b>
+      <p data-ru="Частные лица, предприниматели и магазины." data-tj="Шахсони воқеӣ, соҳибкорон ва мағозаҳо.">Частные лица, предприниматели и магазины.</p>
+    </div>
+    <div class="feature">
+      <b data-ru="Вся страна" data-tj="Тамоми кишвар">Вся страна</b>
+      <p data-ru="Планируем охватить города и районы Таджикистана." data-tj="Нақша дорем шаҳрҳо ва ноҳияҳои Тоҷикистонро фаро гирем.">Планируем охватить города и районы Таджикистана.</p>
+    </div>
+    <div class="feature">
+      <b data-ru="Два языка" data-tj="Ду забон">Два языка</b>
+      <p data-ru="Удобный интерфейс на русском и таджикском." data-tj="Интерфейси қулай бо забонҳои тоҷикӣ ва русӣ.">Удобный интерфейс на русском и таджикском.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <strong>AVRON</strong>
+  <p data-ru="Маркетплейс Таджикистана" data-tj="Маркетплейси Тоҷикистон">Маркетплейс Таджикистана</p>
+  © 2026 AVRON. <span data-ru="Все права защищены." data-tj="Ҳамаи ҳуқуқҳо ҳифз шудаанд.">Все права защищены.</span>
+</footer>
+
+<script>
+let currentLang = "ru";
+
+function changeLanguage() {
+  currentLang = currentLang === "ru" ? "tj" : "ru";
+
+  document.querySelectorAll("[data-ru]").forEach(el => {
+    const value = el.getAttribute("data-" + currentLang);
+    if (value !== null) el.innerHTML = value;
+  });
+
+  document.getElementById("langBtn").textContent =
+    currentLang === "ru" ? "Тоҷикӣ" : "Русский";
+
+  document.getElementById("searchInput").placeholder =
+    currentLang === "ru" ? "Что вы ищете?" : "Шумо чӣ меҷӯед?";
+
+  document.documentElement.lang = currentLang;
+}
+
+function searchCategories() {
+  const query = document.getElementById("searchInput").value.toLowerCase().trim();
+  const region = document.getElementById("region").value;
+  const cards = document.querySelectorAll(".category");
+  let found = 0;
+
+  cards.forEach(card => {
+    const name = card.dataset.name.toLowerCase();
+    const match = !query || name.includes(query);
+    card.style.display = match ? "" : "none";
+    if (match) found++;
+  });
+
+  const status = document.getElementById("status");
+
+  if (found === 0) {
+    status.textContent = currentLang === "ru"
+      ? "Категория не найдена. Попробуйте другое слово."
+      : "Категория ёфт нашуд. Калимаи дигарро санҷед.";
+  } else {
+    status.textContent = currentLang === "ru"
+      ? "Показаны категории: " + found + ". Регион: " + (region || "Весь Таджикистан") + "."
+      : "Категорияҳо: " + found + ". Минтақа: " + (region || "Тамоми Тоҷикистон") + ".";
+  }
+}
+
+document.querySelectorAll(".category").forEach(card => {
+  card.addEventListener("click", () => {
+    document.querySelectorAll(".category").forEach(item => item.classList.remove("active"));
+    card.classList.add("active");
+    document.getElementById("searchInput").value =
+      card.querySelector("strong").textContent;
+    document.getElementById("status").textContent =
+      currentLang === "ru"
+      ? "Выбрана категория: " + card.querySelector("strong").textContent
+      : "Категория интихоб шуд: " + card.querySelector("strong").textContent;
+  });
+});
+
+function showPostMessage() {
+  alert(currentLang === "ru"
+    ? "Размещение объявлений и регистрация продавцов будут подключены на следующем этапе."
+    : "Илова кардани эълонҳо ва бақайдгирии фурӯшандагон дар марҳилаи оянда пайваст карда мешаванд.");
+}
+</script>
+
 </body>
-</html>
+          </html>
+          
