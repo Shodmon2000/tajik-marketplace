@@ -6,429 +6,380 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101b32">
 <title>AVRON — Маркетплейс Таджикистана</title>
-
 <style>
-:root {
-  --navy: #101b32;
-  --navy-light: #192844;
-  --gold: #d6ad58;
-  --gold-light: #f1d28b;
-  --white: #ffffff;
-  --text: #263247;
-  --muted: #788397;
-  --bg: #f4f6fa;
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-}
-button, input, select { font: inherit; }
-button { cursor: pointer; }
-
-header {
-  background: var(--navy);
-  color: white;
-  padding: 17px 5%;
-  border-bottom: 1px solid rgba(214,173,88,.25);
-}
-.nav {
-  max-width: 1200px;
-  margin: auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  flex-wrap: wrap;
-}
-.logo {
-  color: var(--gold);
-  font-size: 29px;
-  font-weight: 900;
-  letter-spacing: 4px;
-}
-.logo small {
-  display: block;
-  color: #dce3ee;
-  font-size: 10px;
-  letter-spacing: 2px;
-  font-weight: normal;
-  margin-top: 3px;
-}
-.nav-right {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.lang {
-  background: transparent;
-  border: 1px solid var(--gold);
-  color: var(--gold-light);
-  padding: 9px 13px;
-  border-radius: 7px;
-}
-.post-btn {
-  background: var(--gold);
-  color: var(--navy);
-  border: 0;
-  border-radius: 7px;
-  padding: 11px 16px;
-  font-weight: bold;
-}
-.hero {
-  background: linear-gradient(135deg, #101b32, #203653);
-  color: white;
-  padding: 65px 20px 75px;
-  text-align: center;
-}
-.hero-inner {
-  max-width: 850px;
-  margin: auto;
-}
-.hero h1 {
-  font-size: clamp(30px, 5vw, 48px);
-  margin: 0 0 16px;
-  line-height: 1.15;
-}
-.hero h1 span { color: var(--gold-light); }
-.hero p {
-  color: #d1d9e6;
-  font-size: 17px;
-  line-height: 1.6;
-}
-.search-box {
-  display: flex;
-  gap: 9px;
-  background: white;
-  padding: 9px;
-  border-radius: 12px;
-  margin: 30px auto 0;
-  max-width: 800px;
-  box-shadow: 0 12px 35px rgba(0,0,0,.2);
-}
-.search-box input, .search-box select {
-  min-width: 0;
-  flex: 1;
-  border: 0;
-  outline: none;
-  padding: 12px;
-  color: var(--text);
-  background: white;
-}
-.search-box button {
-  background: var(--gold);
-  color: var(--navy);
-  border: 0;
-  border-radius: 8px;
-  padding: 12px 22px;
-  font-weight: bold;
-}
-.container {
-  max-width: 1200px;
-  margin: 38px auto;
-  padding: 0 20px;
-}
-.section-title {
-  font-size: 25px;
-  color: var(--navy);
-  margin: 0 0 8px;
-}
-.section-subtitle {
-  color: var(--muted);
-  margin: 0 0 23px;
-  line-height: 1.5;
-}
-.categories {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 15px;
-}
-.category {
-  background: white;
-  border: 1px solid #e8ebf1;
-  border-radius: 12px;
-  padding: 22px 12px;
-  text-align: center;
-  transition: .2s;
-  cursor: pointer;
-}
-.category:hover {
-  transform: translateY(-4px);
-  border-color: var(--gold);
-  box-shadow: 0 8px 20px rgba(16,27,50,.08);
-}
-.category .emoji {
-  font-size: 31px;
-  margin-bottom: 12px;
-}
-.category strong {
-  display: block;
-  color: var(--navy);
-  font-size: 15px;
-}
-.category.active {
-  border: 2px solid var(--gold);
-  background: #fffaf0;
-}
-.info {
-  margin-top: 35px;
-  padding: 27px;
-  background: white;
-  border-radius: 13px;
-  border-left: 4px solid var(--gold);
-}
-.info h2 {
-  margin: 0 0 10px;
-  color: var(--navy);
-}
-.info p {
-  color: #68758a;
-  line-height: 1.7;
-  margin: 0;
-}
-.status {
-  margin-top: 18px;
-  color: var(--navy);
-  font-size: 14px;
-  min-height: 20px;
-}
-.features {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 15px;
-  margin-top: 25px;
-}
-.feature {
-  background: var(--navy);
-  color: white;
-  padding: 22px;
-  border-radius: 11px;
-}
-.feature b {
-  display: block;
-  color: var(--gold-light);
-  margin-bottom: 8px;
-}
-.feature p {
-  color: #d1d9e6;
-  font-size: 14px;
-  line-height: 1.5;
-  margin: 0;
-}
-footer {
-  background: var(--navy);
-  color: #c5cede;
-  text-align: center;
-  padding: 28px 15px;
-  margin-top: 50px;
-  font-size: 14px;
-}
-footer strong {
-  color: var(--gold);
-  letter-spacing: 2px;
-}
-@media(max-width:700px) {
-  .categories { grid-template-columns: repeat(2, 1fr); }
-  .features { grid-template-columns: 1fr; }
-  .search-box { flex-direction: column; }
-  .search-box input, .search-box select { width: 100%; }
-  .search-box button { width: 100%; }
-  .hero { padding: 48px 16px 55px; }
+:root{--navy:#101b32;--gold:#d6ad58;--bg:#f4f6fa;--text:#263247}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+header{background:var(--navy);color:white;padding:16px 5%;border-bottom:1px solid #d6ad58}
+.nav{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{color:var(--gold);font-size:29px;font-weight:900;letter-spacing:4px}
+.logo small{display:block;color:#dce3ee;font-size:10px;letter-spacing:2px}
+.nav-right{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.gold-btn,.post-btn{background:var(--gold);color:var(--navy);border:0;border-radius:7px;padding:11px 15px;font-weight:bold}
+.lang{background:transparent;border:1px solid var(--gold);color:var(--gold);padding:9px;border-radius:7px}
+.hero{background:linear-gradient(135deg,#101b32,#203653);color:white;text-align:center;padding:55px 18px}
+.hero-inner{max-width:850px;margin:auto}
+.hero h1{font-size:clamp(30px,5vw,46px);margin:0 0 15px}
+.hero h1 span{color:#f1d28b}
+.hero p{color:#d1d9e6;line-height:1.6}
+.search-box{display:flex;gap:8px;background:white;padding:9px;border-radius:12px;margin:25px auto 0;max-width:800px}
+.search-box input,.search-box select{min-width:0;flex:1;border:0;padding:12px;background:white;color:var(--text)}
+.container{max-width:1200px;margin:32px auto;padding:0 18px}
+.section-title{font-size:25px;color:var(--navy)}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.category,.feature,.info,.panel,.listing{background:white;border:1px solid #e8ebf1;border-radius:12px;padding:18px}
+.category{text-align:center;cursor:pointer}
+.category:hover,.category.active{border-color:var(--gold);background:#fffaf0}
+.emoji{font-size:30px;margin-bottom:8px}
+.category strong{color:var(--navy)}
+.info{margin-top:28px;line-height:1.7}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.feature p{color:#68758a}
+.panel{margin:24px 0}
+.panel h2{color:var(--navy);margin-top:0}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #dce1e9;border-radius:7px;background:white}
+textarea{min-height:90px;resize:vertical}
+.form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.message{margin-top:12px;font-size:14px;line-height:1.5}
+.listings{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.listing{padding:0;overflow:hidden}
+.listing img{width:100%;height:190px;object-fit:cover;background:#e8ebf1}
+.listing-body{padding:14px}
+.listing h3{margin:0 0 8px;color:var(--navy)}
+.price{font-weight:bold;color:#9b741f;font-size:19px}
+.muted{color:#788397;font-size:13px}
+.hidden{display:none!important}
+footer{background:var(--navy);color:#c5cede;text-align:center;padding:28px 15px;margin-top:45px}
+footer strong{color:var(--gold);letter-spacing:2px}
+@media(max-width:700px){
+.categories{grid-template-columns:repeat(2,1fr)}
+.features,.listings{grid-template-columns:1fr}
+.search-box,.form-grid{display:flex;flex-direction:column}
+.search-box>*{width:100%}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="nav">
-    <div class="logo">
-      AVRON
-      <small>MARKETPLACE</small>
-    </div>
-    <div class="nav-right">
-      <button class="lang" onclick="changeLanguage()" id="langBtn">Тоҷикӣ</button>
-      <button class="post-btn" onclick="showPostMessage()" data-ru="＋ Подать объявление" data-tj="＋ Эълон додан">＋ Подать объявление</button>
-    </div>
+ <div class="nav">
+  <div class="logo">AVRON<small>MARKETPLACE</small></div>
+  <div class="nav-right">
+   <button class="lang" id="langBtn" onclick="changeLanguage()">Тоҷикӣ</button>
+   <button class="gold-btn" id="authBtn" onclick="togglePanel('authPanel')">Войти / Регистрация</button>
+   <button class="post-btn" onclick="openPost()">＋ Подать объявление</button>
   </div>
+ </div>
 </header>
 
 <section class="hero">
-  <div class="hero-inner">
-    <h1 data-ru="Покупай и продавай <span>легко</span>" data-tj="Хариду фурӯш <span>осон</span>">Покупай и продавай <span>легко</span></h1>
-    <p data-ru="AVRON — товары, услуги и магазины со всего Таджикистана в одном месте." data-tj="AVRON — мол, хизматрасонӣ ва мағозаҳо аз тамоми Тоҷикистон дар як ҷо.">AVRON — товары, услуги и магазины со всего Таджикистана в одном месте.</p>
-
-    <div class="search-box">
-      <input id="searchInput" type="search" placeholder="Что вы ищете?">
-      <select id="region">
-        <option value="" data-ru="Весь Таджикистан" data-tj="Тамоми Тоҷикистон">Весь Таджикистан</option>
-        <option>Душанбе</option>
-        <option>Бохтар</option>
-        <option>Куляб</option>
-        <option>Худжанд</option>
-        <option>Хорог</option>
-        <option>Рашт</option>
-        <option>Турсунзаде</option>
-        <option>Вахдат</option>
-        <option>Гиссар</option>
-        <option>Другие города и районы</option>
-      </select>
-      <button onclick="searchCategories()" data-ru="Найти" data-tj="Ҷустуҷӯ">Найти</button>
-    </div>
-    <div class="status" id="status"></div>
+ <div class="hero-inner">
+  <h1>Покупай и продавай <span>легко</span></h1>
+  <p>AVRON — товары, услуги и магазины со всего Таджикистана в одном месте.</p>
+  <div class="search-box">
+   <input id="searchInput" placeholder="Что вы ищете?">
+   <select id="region">
+    <option value="">Весь Таджикистан</option>
+    <option>Душанбе</option><option>Бохтар</option><option>Куляб</option>
+    <option>Худжанд</option><option>Хорог</option><option>Рашт</option>
+    <option>Турсунзаде</option><option>Вахдат</option><option>Гиссар</option>
+   </select>
+   <button class="gold-btn" onclick="filterListings()">Найти</button>
   </div>
+ </div>
 </section>
 
 <main class="container">
-  <h2 class="section-title" data-ru="Категории" data-tj="Категорияҳо">Категории</h2>
-  <p class="section-subtitle" data-ru="Выбирай нужную категорию и находи то, что ищешь." data-tj="Категорияи лозимаро интихоб карда, чизҳои даркориро ёб.">Выбирай нужную категорию и находи то, что ищешь.</p>
-
-  <div class="categories" id="categories">
-    <div class="category" data-name="Автомобили Мошинҳо">
-      <div class="emoji">🚗</div>
-      <strong data-ru="Автомобили" data-tj="Мошинҳо">Автомобили</strong>
-    </div>
-    <div class="category" data-name="Недвижимость Амволи ғайриманқул">
-      <div class="emoji">🏠</div>
-      <strong data-ru="Недвижимость" data-tj="Амволи ғайриманқул">Недвижимость</strong>
-    </div>
-    <div class="category" data-name="Телефоны Телефонҳо">
-      <div class="emoji">📱</div>
-      <strong data-ru="Телефоны" data-tj="Телефонҳо">Телефоны</strong>
-    </div>
-    <div class="category" data-name="Электроника Электроника">
-      <div class="emoji">💻</div>
-      <strong data-ru="Электроника" data-tj="Электроника">Электроника</strong>
-    </div>
-    <div class="category" data-name="Одежда Либос">
-      <div class="emoji">👕</div>
-      <strong data-ru="Одежда" data-tj="Либос">Одежда</strong>
-    </div>
-    <div class="category" data-name="Мебель Мебел">
-      <div class="emoji">🛋️</div>
-      <strong data-ru="Мебель" data-tj="Мебел">Мебель</strong>
-    </div>
-    <div class="category" data-name="Животные Ҳайвонот">
-      <div class="emoji">🐄</div>
-      <strong data-ru="Животные" data-tj="Ҳайвонот">Животные</strong>
-    </div>
-    <div class="category" data-name="Работа Кор">
-      <div class="emoji">💼</div>
-      <strong data-ru="Работа" data-tj="Кор">Работа</strong>
-    </div>
-    <div class="category" data-name="Услуги Хизматрасонӣ">
-      <div class="emoji">🔧</div>
-      <strong data-ru="Услуги" data-tj="Хизматрасонӣ">Услуги</strong>
-    </div>
-    <div class="category" data-name="Детские товары Молҳои кӯдакона">
-      <div class="emoji">🧸</div>
-      <strong data-ru="Детские товары" data-tj="Молҳои кӯдакона">Детские товары</strong>
-    </div>
-    <div class="category" data-name="Спорт Варзиш">
-      <div class="emoji">⚽</div>
-      <strong data-ru="Спорт" data-tj="Варзиш">Спорт</strong>
-    </div>
-    <div class="category" data-name="Другие товары Дигар молҳо">
-      <div class="emoji">📦</div>
-      <strong data-ru="Другие товары" data-tj="Дигар молҳо">Другие товары</strong>
-    </div>
+ <section id="authPanel" class="panel hidden">
+  <h2>Аккаунт AVRON</h2>
+  <div class="form-grid">
+   <form id="signupForm">
+    <h3>Регистрация</h3>
+    <input id="regName" placeholder="Ваше имя" required>
+    <input id="regEmail" type="email" placeholder="Email" required>
+    <input id="regPassword" type="password" minlength="6" placeholder="Пароль (минимум 6 символов)" required>
+    <select id="regType">
+     <option value="buyer">Покупатель</option>
+     <option value="individual_seller">Частный продавец</option>
+     <option value="business">Предприниматель / магазин</option>
+    </select>
+    <button class="gold-btn" type="submit">Зарегистрироваться</button>
+   </form>
+   <form id="loginForm">
+    <h3>Вход</h3>
+    <input id="loginEmail" type="email" placeholder="Email" required>
+    <input id="loginPassword" type="password" placeholder="Пароль" required>
+    <button class="gold-btn" type="submit">Войти</button>
+   </form>
   </div>
+  <p id="authMessage" class="message"></p>
+  <button onclick="togglePanel('authPanel')">Закрыть</button>
+ </section>
 
-  <div class="info">
-    <h2 data-ru="Добро пожаловать в AVRON!" data-tj="Ба AVRON хуш омадед!">Добро пожаловать в AVRON!</h2>
-    <p data-ru="Наша цель — объединить покупателей, частных продавцов, предпринимателей и магазины со всего Таджикистана. Здесь можно будет находить товары, предлагать услуги и открывать новые возможности для бизнеса." data-tj="Ҳадафи мо муттаҳид кардани харидорон, фурӯшандагони хусусӣ, соҳибкорон ва мағозаҳо аз тамоми Тоҷикистон аст. Дар ин ҷо шумо метавонед мол ёбед, хизматрасонӣ пешниҳод кунед ва имкониятҳои нави тиҷоратиро пайдо намоед.">Наша цель — объединить покупателей, частных продавцов, предпринимателей и магазины со всего Таджикистана. Здесь можно будет находить товары, предлагать услуги и открывать новые возможности для бизнеса.</p>
-  </div>
+ <section id="postPanel" class="panel hidden">
+  <h2>Новое объявление</h2>
+  <form id="listingForm">
+   <div class="form-grid">
+    <input id="itemTitle" placeholder="Название товара" required>
+    <input id="itemPrice" type="number" min="0" step="0.01" placeholder="Цена (сомони)" required>
+    <select id="itemCategory" required>
+     <option value="">Выберите категорию</option>
+     <option>Автомобили</option><option>Недвижимость</option>
+     <option>Телефоны</option><option>Электроника</option>
+     <option>Одежда</option><option>Мебель</option>
+     <option>Животные</option><option>Работа</option>
+     <option>Услуги</option><option>Детские товары</option>
+     <option>Спорт</option><option>Другие товары</option>
+    </select>
+    <input id="itemCity" placeholder="Город или район" required>
+   </div>
+   <p><textarea id="itemDescription" placeholder="Описание товара"></textarea></p>
+   <label>Фотография товара (до 5 МБ)</label>
+   <input id="itemImage" type="file" accept="image/jpeg,image/png,image/webp">
+   <div class="form-actions">
+    <button class="gold-btn" type="submit">Опубликовать объявление</button>
+    <button type="button" onclick="togglePanel('postPanel')">Отмена</button>
+   </div>
+  </form>
+  <p id="postMessage" class="message"></p>
+ </section>
 
-  <div class="features">
-    <div class="feature">
-      <b data-ru="Для всех продавцов" data-tj="Барои ҳамаи фурӯшандагон">Для всех продавцов</b>
-      <p data-ru="Частные лица, предприниматели и магазины." data-tj="Шахсони воқеӣ, соҳибкорон ва мағозаҳо.">Частные лица, предприниматели и магазины.</p>
-    </div>
-    <div class="feature">
-      <b data-ru="Вся страна" data-tj="Тамоми кишвар">Вся страна</b>
-      <p data-ru="Планируем охватить города и районы Таджикистана." data-tj="Нақша дорем шаҳрҳо ва ноҳияҳои Тоҷикистонро фаро гирем.">Планируем охватить города и районы Таджикистана.</p>
-    </div>
-    <div class="feature">
-      <b data-ru="Два языка" data-tj="Ду забон">Два языка</b>
-      <p data-ru="Удобный интерфейс на русском и таджикском." data-tj="Интерфейси қулай бо забонҳои тоҷикӣ ва русӣ.">Удобный интерфейс на русском и таджикском.</p>
-    </div>
-  </div>
+ <h2 class="section-title">Категории</h2>
+ <p>Выбирай нужную категорию и находи то, что ищешь.</p>
+ <div class="categories" id="categories">
+  <div class="category" data-name="Автомобили"><div class="emoji">🚗</div><strong>Автомобили</strong></div>
+  <div class="category" data-name="Недвижимость"><div class="emoji">🏠</div><strong>Недвижимость</strong></div>
+  <div class="category" data-name="Телефоны"><div class="emoji">📱</div><strong>Телефоны</strong></div>
+  <div class="category" data-name="Электроника"><div class="emoji">💻</div><strong>Электроника</strong></div>
+  <div class="category" data-name="Одежда"><div class="emoji">👕</div><strong>Одежда</strong></div>
+  <div class="category" data-name="Мебель"><div class="emoji">🛋️</div><strong>Мебель</strong></div>
+  <div class="category" data-name="Животные"><div class="emoji">🐄</div><strong>Животные</strong></div>
+  <div class="category" data-name="Работа"><div class="emoji">💼</div><strong>Работа</strong></div>
+  <div class="category" data-name="Услуги"><div class="emoji">🔧</div><strong>Услуги</strong></div>
+  <div class="category" data-name="Детские товары"><div class="emoji">🧸</div><strong>Детские товары</strong></div>
+  <div class="category" data-name="Спорт"><div class="emoji">⚽</div><strong>Спорт</strong></div>
+  <div class="category" data-name="Другие товары"><div class="emoji">📦</div><strong>Другие товары</strong></div>
+ </div>
+
+ <div class="info">
+  <h2>Добро пожаловать в AVRON!</h2>
+  <p>Наша цель — объединить покупателей, частных продавцов, предпринимателей и магазины со всего Таджикистана.</p>
+ </div>
+ <div class="features">
+  <div class="feature"><b>Для всех продавцов</b><p>Частные лица, предприниматели и магазины.</p></div>
+  <div class="feature"><b>Вся страна</b><p>Города и районы Таджикистана.</p></div>
+  <div class="feature"><b>Два языка</b><p>Русский и таджикский интерфейс.</p></div>
+ </div>
+
+ <h2 class="section-title">Последние объявления</h2>
+ <p id="listingsMessage" class="message">Загружаем объявления...</p>
+ <div id="listings" class="listings"></div>
 </main>
 
 <footer>
-  <strong>AVRON</strong>
-  <p data-ru="Маркетплейс Таджикистана" data-tj="Маркетплейси Тоҷикистон">Маркетплейс Таджикистана</p>
-  © 2026 AVRON. <span data-ru="Все права защищены." data-tj="Ҳамаи ҳуқуқҳо ҳифз шудаанд.">Все права защищены.</span>
+ <strong>AVRON</strong>
+ <p>Маркетплейс Таджикистана</p>
+ © 2026 AVRON. Все права защищены.
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-let currentLang = "ru";
+const SUPABASE_URL = "https://nnochdggizvvjgjqfaqm.supabase.co";
+const SUPABASE_KEY = "sb_publishable_vK0ByBAkgIyhMk5LwXXPSQ_RGTvLMRf";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-function changeLanguage() {
-  currentLang = currentLang === "ru" ? "tj" : "ru";
+let currentUser = null;
+let allListings = [];
 
-  document.querySelectorAll("[data-ru]").forEach(el => {
-    const value = el.getAttribute("data-" + currentLang);
-    if (value !== null) el.innerHTML = value;
-  });
-
-  document.getElementById("langBtn").textContent =
-    currentLang === "ru" ? "Тоҷикӣ" : "Русский";
-
-  document.getElementById("searchInput").placeholder =
-    currentLang === "ru" ? "Что вы ищете?" : "Шумо чӣ меҷӯед?";
-
-  document.documentElement.lang = currentLang;
+function togglePanel(id){
+ document.getElementById(id).classList.toggle("hidden");
 }
-
-function searchCategories() {
-  const query = document.getElementById("searchInput").value.toLowerCase().trim();
-  const region = document.getElementById("region").value;
-  const cards = document.querySelectorAll(".category");
-  let found = 0;
-
-  cards.forEach(card => {
-    const name = card.dataset.name.toLowerCase();
-    const match = !query || name.includes(query);
-    card.style.display = match ? "" : "none";
-    if (match) found++;
-  });
-
-  const status = document.getElementById("status");
-
-  if (found === 0) {
-    status.textContent = currentLang === "ru"
-      ? "Категория не найдена. Попробуйте другое слово."
-      : "Категория ёфт нашуд. Калимаи дигарро санҷед.";
-  } else {
-    status.textContent = currentLang === "ru"
-      ? "Показаны категории: " + found + ". Регион: " + (region || "Весь Таджикистан") + "."
-      : "Категорияҳо: " + found + ". Минтақа: " + (region || "Тамоми Тоҷикистон") + ".";
+function showMessage(id,text,color){
+ const el=document.getElementById(id);
+ el.textContent=text;
+ el.style.color=color||"#263247";
+}
+function openPost(){
+ if(!currentUser){
+  togglePanel("authPanel");
+  showMessage("authMessage","Сначала войдите или зарегистрируйтесь.");
+  return;
+ }
+ document.getElementById("postPanel").classList.remove("hidden");
+ document.getElementById("postPanel").scrollIntoView({behavior:"smooth"});
+}
+function updateAccount(){
+ const btn=document.getElementById("authBtn");
+ if(currentUser){
+  btn.textContent="Выйти";
+  btn.onclick=logout;
+ }else{
+  btn.textContent="Войти / Регистрация";
+  btn.onclick=()=>togglePanel("authPanel");
+ }
+}
+async function register(e){
+ e.preventDefault();
+ const fullName=document.getElementById("regName").value.trim();
+ const email=document.getElementById("regEmail").value.trim();
+ const password=document.getElementById("regPassword").value;
+ const accountType=document.getElementById("regType").value;
+ showMessage("authMessage","Регистрируем...");
+ const {data,error}=await db.auth.signUp({
+  email,password,
+  options:{
+   emailRedirectTo:window.location.origin,
+   data:{full_name:fullName,account_type:accountType}
   }
+ });
+ if(error){showMessage("authMessage",error.message,"red");return;}
+ if(data.session){
+  currentUser=data.user;
+  updateAccount();
+  showMessage("authMessage","Регистрация прошла успешно!","green");
+ }else{
+  showMessage("authMessage","Проверьте почту и подтвердите регистрацию по ссылке из письма.","green");
+ }
 }
-
-document.querySelectorAll(".category").forEach(card => {
-  card.addEventListener("click", () => {
-    document.querySelectorAll(".category").forEach(item => item.classList.remove("active"));
-    card.classList.add("active");
-    document.getElementById("searchInput").value =
-      card.querySelector("strong").textContent;
-    document.getElementById("status").textContent =
-      currentLang === "ru"
-      ? "Выбрана категория: " + card.querySelector("strong").textContent
-      : "Категория интихоб шуд: " + card.querySelector("strong").textContent;
-  });
+async function login(e){
+ e.preventDefault();
+ showMessage("authMessage","Выполняется вход...");
+ const {data,error}=await db.auth.signInWithPassword({
+  email:document.getElementById("loginEmail").value.trim(),
+  password:document.getElementById("loginPassword").value
+ });
+ if(error){showMessage("authMessage",error.message,"red");return;}
+ currentUser=data.user;
+ updateAccount();
+ showMessage("authMessage","Вы успешно вошли!","green");
+}
+async function logout(){
+ await db.auth.signOut();
+ currentUser=null;
+ updateAccount();
+ showMessage("authMessage","Вы вышли из аккаунта.");
+}
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+async function loadListings(){
+ showMessage("listingsMessage","Загружаем объявления...");
+ const {data,error}=await db.from("listings")
+  .select("id,title,description,price,category,city,image_url,created_at")
+  .eq("status","active")
+  .order("created_at",{ascending:false})
+  .limit(60);
+ if(error){
+  showMessage("listingsMessage","Не удалось загрузить объявления: "+error.message,"red");
+  return;
+ }
+ allListings=data||[];
+ renderListings(allListings);
+}
+function renderListings(items){
+ const box=document.getElementById("listings");
+ box.innerHTML="";
+ showMessage("listingsMessage",items.length?"Найдено объявлений: "+items.length:"Пока объявлений нет.");
+ items.forEach(item=>{
+  const card=document.createElement("article");
+  card.className="listing";
+  const image=item.image_url
+   ? `<img src="${escapeHTML(item.image_url)}" alt="Фото товара">`
+   : `<div style="height:190px;display:grid;place-items:center;background:#e8ebf1;font-size:45px">📦</div>`;
+  card.innerHTML=`
+   ${image}
+   <div class="listing-body">
+    <h3>${escapeHTML(item.title)}</h3>
+    <div class="price">${escapeHTML(item.price)} сомони</div>
+    <p>${escapeHTML(item.description||"")}</p>
+    <div class="muted">${escapeHTML(item.category||"")} · ${escapeHTML(item.city||"")}</div>
+   </div>`;
+  box.appendChild(card);
+ });
+}
+function filterListings(){
+ const q=document.getElementById("searchInput").value.trim().toLowerCase();
+ const region=document.getElementById("region").value.toLowerCase();
+ const filtered=allListings.filter(item=>{
+  const text=[item.title,item.description,item.category,item.city].join(" ").toLowerCase();
+  return (!q||text.includes(q))&&(!region||String(item.city||"").toLowerCase().includes(region));
+ });
+ renderListings(filtered);
+}
+document.querySelectorAll(".category").forEach(card=>{
+ card.addEventListener("click",()=>{
+  document.querySelectorAll(".category").forEach(c=>c.classList.remove("active"));
+  card.classList.add("active");
+  document.getElementById("searchInput").value=card.dataset.name;
+  filterListings();
+ });
 });
+async function publishListing(e){
+ e.preventDefault();
+ if(!currentUser){showMessage("postMessage","Сначала войдите в аккаунт.","red");return;}
+ const title=document.getElementById("itemTitle").value.trim();
+ const price=Number(document.getElementById("itemPrice").value);
+ const category=document.getElementById("itemCategory").value;
+ const city=document.getElementById("itemCity").value.trim();
+ const description=document.getElementById("itemDescription").value.trim();
+ const file=document.getElementById("itemImage").files[0];
+ if(!title||!city||!category||!Number.isFinite(price)||price<0){
+  showMessage("postMessage","Проверьте название, цену, категорию и город.","red");return;
+ }
+ showMessage("postMessage","Публикуем объявление...");
+ let imageUrl=null;
+ if(file){
+  const allowed=["image/jpeg","image/png","image/webp"];
+  if(!allowed.includes(file.type)||file.size>5*1024*1024){
+   showMessage("postMessage","Можно загрузить JPG, PNG или WEBP размером до 5 МБ.","red");return;
+  }
+  const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
+  const path=currentUser.id+"/"+Date.now()+"-"+Math.random().toString(36).slice(2)+"."+ext;
+  const {error:uploadError}=await db.storage.from("product-images").upload(path,file);
+  if(uploadError){showMessage("postMessage","Ошибка загрузки фото: "+uploadError.message,"red");return;}
+  const {data:urlData}=db.storage.from("product-images").getPublicUrl(path);
+  imageUrl=urlData.publicUrl;
+ }
+ const {error}=await db.from("listings").insert({
+  seller_id:currentUser.id,title,description,price,category,city,
+  image_url:imageUrl,status:"active"
+ });
+ if(error){showMessage("postMessage","Ошибка публикации: "+error.message,"red");return;}
+ document.getElementById("listingForm").reset();
+ showMessage("postMessage","Объявление опубликовано!","green");
+ await loadListings();
+}
+document.getElementById("signupForm").addEventListener("submit",register);
+document.getElementById("loginForm").addEventListener("submit",login);
+document.getElementById("listingForm").addEventListener("submit",publishListing);
+db.auth.onAuthStateChange((_event,session)=>{
+ currentUser=session?.user||null;
+ updateAccount();
+});
+async function init(){
+ const {data}=await db.auth.getSession();
+ currentUser=data.session?.user||null;
+ updateAccount();
+ await loadListings();
+}
+init();
 
-function showPostMessage() {
-  alert(currentLang === "ru"
-    ? "Размещение объявлений и регистрация продавцов будут подключены на следующем этапе."
-    : "Илова кардани эълонҳо ва бақайдгирии фурӯшандагон дар марҳилаи оянда пайваст карда мешаванд.");
+function changeLanguage(){
+ const btn=document.getElementById("langBtn");
+ if(btn.textContent==="Тоҷикӣ"){
+  btn.textContent="Русский";
+  document.getElementById("searchInput").placeholder="Шумо чӣ меҷӯед?";
+ }else{
+  btn.textContent="Тоҷикӣ";
+  document.getElementById("searchInput").placeholder="Что вы ищете?";
+ }
 }
 </script>
-
 </body>
-          </html>
-          
+                                                                      </html>
+  
